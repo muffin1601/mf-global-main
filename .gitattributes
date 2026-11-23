@@ -1,0 +1,3 @@
+# Prisma checksums migration.sql by raw bytes (SHA-256). A CRLF checkout on Windows would change the
+# checksum and make `prisma migrate` report an applied migration as modified. Keep SQL as LF everywhere.
+*.sql text eol=lf

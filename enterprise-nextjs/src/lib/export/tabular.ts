@@ -59,5 +59,8 @@ export const csvResponse = (name: string, body: string) =>
   new Response(body, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${name}"`, "Cache-Control": noStore } });
 export const xlsxResponse = (name: string, body: Buffer) =>
   new Response(new Uint8Array(body), { headers: { "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Content-Disposition": `attachment; filename="${name}"`, "Cache-Control": noStore } });
-export const pdfResponse = (name: string, body: Buffer) =>
-  new Response(new Uint8Array(body), { headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${name}"`, "Cache-Control": noStore } });
+/** `inline` lets the browser's PDF viewer show it (preview); the default downloads. `name` must already be ASCII-safe. */
+export const pdfResponse = (name: string, body: Buffer, disposition: "attachment" | "inline" = "attachment") =>
+  new Response(new Uint8Array(body), {
+    headers: { "Content-Type": "application/pdf", "Content-Disposition": `${disposition}; filename="${name}"`, "Cache-Control": noStore, "X-Content-Type-Options": "nosniff" },
+  });

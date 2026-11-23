@@ -5,6 +5,7 @@ import { addDaysIst, istToday } from "@/lib/time/ist";
 import { isAdmin, type Actor } from "@/server/actor";
 import { badRequest, forbidden, notFound } from "@/server/errors";
 import { calculateQuotationTotals, num, round2, validateQuotationPayload, type QuotationTotals } from "./calc";
+import { quotationNumber } from "./number";
 
 export const DEFAULT_PREFIX = "MF/Q/25-26/";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -125,8 +126,7 @@ export function toDto(q: Row) {
 }
 export type QuotationDto = ReturnType<typeof toDto>;
 
-export const quotationNumber = (invoiceDetails: Record<string, unknown>) =>
-  `${String(invoiceDetails.prefix ?? "")}${String(invoiceDetails.number ?? "")}`;
+export { quotationNumber };
 
 const include = { items: true, user: { select: { name: true } } } as const;
 

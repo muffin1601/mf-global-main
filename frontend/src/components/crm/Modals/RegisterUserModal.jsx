@@ -1,3 +1,4 @@
+import { PasswordInput } from "../../main/PasswordInput";
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -77,9 +78,12 @@ const RegisterUserModal = ({ onClose, onSuccess }) => {
                         required
                         onChange={handleChange}
                     />
-                    <input
+                    <PasswordInput
                         className="register-modal-input"
-                        type="password"
+                        id="register-user-password"
+                        fieldLabel="temporary password"
+                        aria-label="Temporary password"
+                        autoComplete="new-password"
                         name="password"
                         placeholder="Password"
                         value={formData.password}

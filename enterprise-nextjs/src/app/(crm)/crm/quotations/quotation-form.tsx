@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { calculateLineItem, calculateQuotationTotals } from "@/server/quotations/calc";
 import type { QuotationDto } from "@/server/quotations/service";
 import { saveQuotationAction } from "./actions";
-import { ArrowLeft, FileDown, Plus, Save, Search, Trash2, Truck } from "lucide-react";
+import { ArrowLeft, Eye, FileDown, Plus, Save, Search, Trash2, Truck } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import styles from "./quotation-form.module.css";
 
@@ -160,6 +160,7 @@ export function QuotationForm({ mode, defaults, quotation, canChoosePrefix = fal
         description="Saving downloads the PDF automatically. Totals use the same calculation as the server."
         actions={<>
           <Link className="button ghost" href="/crm/quotations"><ArrowLeft size={15} aria-hidden="true" />Quotations</Link>
+          {pdfUrl && <a className="button secondary" href={`${pdfUrl}?view=1`} target="_blank" rel="noopener noreferrer"><Eye size={15} aria-hidden="true" />Preview PDF</a>}
           {pdfUrl && <a className="button secondary" href={pdfUrl}><FileDown size={15} aria-hidden="true" />PDF</a>}
           <button type="button" className="button" onClick={save} disabled={pending}><Save size={15} aria-hidden="true" />{pending ? "Saving…" : isEdit ? "Save changes" : "Save quotation"}</button>
         </>}

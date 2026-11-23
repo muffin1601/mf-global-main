@@ -91,6 +91,7 @@ const Login = () => {
             <button
               type="button"
               className="login-eye-btn"
+              aria-label={showPassword ? "Hide password" : "Show password"}
               onClick={() => setShowPassword(!showPassword)}
             >
               {showPassword ? <FiEyeOff /> : <FiEye />}

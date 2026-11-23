@@ -1,3 +1,4 @@
+import { PasswordInput } from "../../main/PasswordInput";
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -37,9 +38,12 @@ const ChangePasswordModal = ({ userId, onClose, onSuccess }) => {
             <div className="change-password-modal-content">
                 <h3 className="change-password-modal-title">Update Password</h3>
                 <form className="change-password-modal-form" onSubmit={handleSubmit}>
-                    <input
+                    <PasswordInput
                         className="change-password-modal-input"
-                        type="password"
+                        id="change-user-password"
+                        fieldLabel="new password"
+                        aria-label="New password"
+                        autoComplete="new-password"
                         placeholder="New Password"
                         required
                         value={password}

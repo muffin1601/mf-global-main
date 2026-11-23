@@ -5,11 +5,12 @@ import { quotationPdf } from "@/server/quotations/pdf";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
+/** Authenticated, owner/admin only. `?view=1` opens the PDF in the browser (preview); otherwise it downloads. */
+export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   return handle(async () => {
     const actor = await requireApiActor();
     const { id } = await ctx.params;
     const { name, body } = await quotationPdf(actor, id);
-    return pdfResponse(name, body);
+    return pdfResponse(name, body, new URL(req.url).searchParams.get("view") === "1" ? "inline" : "attachment");
   });
 }

@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
   typedRoutes: true,
   // pdfkit reads its bundled font metric files from disk at runtime; bundling it breaks that lookup.
   serverExternalPackages: ["pdfkit"],
+  // The quotation PDF reads its embedded fonts and logo from disk at request time.
+  outputFileTracingIncludes: {
+    "/api/quotations/\\[id\\]/pdf": ["./assets/fonts/**/*", "./public/assets/quotation-logo.png", "./public/QR.png"],
+  },
   // The marketing website and the CRM use separate root layouts so their global
   // CSS never mixes; unmatched URLs therefore need app/global-not-found.tsx.
   experimental: { globalNotFound: true },

@@ -6,7 +6,7 @@
 // Applying to a Supabase project requires ALLOW_PRODUCTION_WRITE=I_HAVE_WRITTEN_APPROVAL (use a staging project).
 import "dotenv/config";
 import { createClient } from "@supabase/supabase-js";
-import { assertSafeWriteTarget } from "./migrate-mongodb/lib";
+import { assertSafeWriteTarget } from "./lib/safe-write-target";
 
 const MB = 1024 * 1024;
 const IMAGES = ["image/jpeg", "image/png", "image/webp"];

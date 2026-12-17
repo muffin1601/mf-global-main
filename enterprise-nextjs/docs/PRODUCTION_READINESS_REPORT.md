@@ -37,7 +37,7 @@ Runtime: `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABAS
 2. Configure Auth URLs/email and Storage buckets using `SUPABASE_SETUP_GUIDE.md`.
 3. Rehearse and approve Prisma migration/security SQL in a non-production project.
 4. Complete and reconcile every MongoDB transform before approving live import.
-5. Finish all modules listed as partial in `MIGRATION_PROGRESS.md` and run permission/security acceptance tests.
+5. Finish all partial modules and run permission/security acceptance tests.
 6. Create the Vercel project only after those gates pass; configure environment variables and domain, then deploy manually.
 
 The application must not be described as production-ready until every critical item above is COMPLETE and verified against real infrastructure.

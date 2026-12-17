@@ -58,6 +58,6 @@
 
 11 users · 62 leads · 125 products · 18 quotations · 3 vendors · 4,222 activity logs · 9,006 legacy client permissions (archived; none resolve). The datasets are small, so performance claims beyond them need synthetic load tests (see the implementation plan).
 
-## 5. Legacy and historical code (kept, untouched)
+## 5. Legacy and historical code (removed)
 
-`../frontend`, `../backend` (MERN source, the business-rule reference), `scripts/migrate-mongodb/*` (migration and verification), `migration-reports/`, `migration-*.log`, root-level audit documents.
+The MERN source (`../frontend`, `../backend`), the MongoDB migration tooling (`scripts/migrate-mongodb/*`, `migration-reports/`, `migration-*.log`) and the root-level audit documents were removed. They remain available in git history before branch `chore/remove-legacy-mern`.

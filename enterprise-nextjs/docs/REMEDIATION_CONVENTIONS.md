@@ -3,7 +3,7 @@
 Goal: complete MERN parity in the Next.js CRM with verified behaviour. This document is the contract between parallel workstreams.
 
 ## Hard rules
-1. **Never** modify the original MERN source (`../frontend`, `../backend`) or MongoDB. Read them freely: they are the specification of business behaviour.
+1. This project is self-contained. The original MERN app (`frontend/`, `backend/`) and its MongoDB migration tooling have been removed; never add references to source trees or databases outside this project.
 2. **Never** connect to Supabase or read `.env` for database access. All verification runs against the disposable embedded PostgreSQL started by `tests/global-setup.ts` (`npm test`). Do not print or log any secret.
 3. **Do not edit** `prisma/schema.prisma`, `prisma/migrations/**`, `package.json`, `src/components/layout/crm-shell.tsx`, `src/lib/auth/session.ts`, or other workstreams' files. If you need a schema/dependency change, work around it (e.g. JSON column, existing deps) and list the request in your final report.
 4. **Do not run** `next build`, `next dev`, `prisma migrate`, or any git command that writes (no commit/stash/checkout). The lead integrates, builds and commits.

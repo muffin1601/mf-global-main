@@ -15,16 +15,10 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
-    "migrate:mongo:dry-run": "tsx scripts/migrate-mongodb/index.ts",
-    "migrate:mongo:inventory": "tsx scripts/migrate-mongodb/inventory.ts",
-    "migrate:mongo:audit-relations": "tsx scripts/migrate-mongodb/relationships.ts",
-    "migrate:mongo:docs": "tsx scripts/migrate-mongodb/report-docs.ts",
-    "migrate:mongo:apply": "tsx scripts/migrate-mongodb/index.ts --apply",
-    "migrate:mongo:marketing-files": "tsx scripts/migrate-mongodb/marketing-files.ts",
-    "sync:legacy-marketing": "node scripts/sync-legacy-marketing.mjs",
     "test": "vitest run",
     "test:db": "node scripts/test-db.mjs up",
-    "verify:schema": "node scripts/verify-schema.mjs"
+    "verify:schema": "node scripts/verify-schema.mjs",
+    "upload:product-images": "tsx scripts/upload-product-images.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -65,7 +59,6 @@
     "embedded-postgres": "^17.11.0-beta.19",
     "eslint": "^9.39.1",
     "eslint-config-next": "16.4.6",
-    "mongodb": "^7.0.0",
     "playwright-core": "^1.62.1",
     "prisma": "7.10.1",
     "tailwindcss": "4.3.5",

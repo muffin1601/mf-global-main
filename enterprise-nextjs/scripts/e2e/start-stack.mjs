@@ -39,7 +39,6 @@ const childEnv = {
   COACHINGPROMO_API_KEY: "e2e-coachingpromo-key-000000000000",
   TRADEINDIA_USERID: "e2e", TRADEINDIA_PROFILE_ID: "e2e", TRADEINDIA_KEY: "e2e-disabled",
   INDIAMART_API_KEY: "e2e-disabled",
-  LEGACY_MONGODB_URI: "mongodb://127.0.0.1:1/none",
   IP_HASH_SALT: "e2e-salt-e2e-salt-e2e-salt-e2e-salt-e2e",
   CRON_SECRET: "e2e-cron-secret-000000000000000000",
   E2E_USERS_FILE: usersFile,

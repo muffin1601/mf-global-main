@@ -8,7 +8,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { createClient } from "@supabase/supabase-js";
 import { PrismaClient } from "../generated/prisma/client";
 import { provisionAuthUsers, type AuthAdminPort } from "../src/server/auth/provision";
-import { assertSafeWriteTarget } from "./migrate-mongodb/lib";
+import { assertSafeWriteTarget } from "./lib/safe-write-target";
 
 const apply = process.argv.includes("--apply");
 const sendInvites = process.argv.includes("--send-invites");

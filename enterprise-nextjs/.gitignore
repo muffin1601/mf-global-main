@@ -4,7 +4,8 @@ node_modules/
 .env.local
 .env.*.local
 generated/
-migration-reports/
+# Local copies of legacy upload files (product/blog images) for scripts/upload-product-images.ts
+migration-data/
 *.log
 .vercel/
 .npm-cache/

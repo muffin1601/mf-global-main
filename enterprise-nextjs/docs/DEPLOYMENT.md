@@ -6,6 +6,5 @@
 4. Run `npm ci`, `npx prisma migrate deploy`, then `npm run build` in a controlled deployment workflow. The build script generates Prisma Client.
 5. Add the production URL to Supabase Auth redirect URLs. Configure the custom domain and update `NEXT_PUBLIC_APP_URL`.
 6. Verify login/logout/session refresh, role scopes, CRUD workflows, signed downloads, contact/career submissions, metadata, sitemap, robots, security headers and logs.
-7. Do not run `migrate:mongo:apply` until the dry-run reconciliation report is reviewed and explicit approval is recorded.
 
-Rollback: keep the prior MERN deployment and MongoDB unchanged; move the domain alias back to the prior deployment, disable new-system mutations, preserve PostgreSQL and logs, reconcile writes, and only retry after the defect is corrected.
+Rollback: move the domain alias back to the previous Vercel deployment, disable new mutations if needed, preserve PostgreSQL and logs, and redeploy only after the defect is corrected.

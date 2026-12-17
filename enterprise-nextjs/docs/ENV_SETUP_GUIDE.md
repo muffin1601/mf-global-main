@@ -54,27 +54,6 @@ Never paste secrets into chat, commit `.env.local`, or expose a secret with a `N
 - Format: copied Dashboard URL with URL-encoded password and `sslmode=require`.
 - Verify: `npx prisma migrate status` after the project database exists. Do not use `migrate reset`, `db push --force-reset`, or `migrate dev` against production.
 
-## Legacy read-only migration
-
-### `LEGACY_MONGODB_URI`
-
-- Purpose: source for `migrate:mongo:dry-run` and the separately approved apply process.
-- Source: create/read a MongoDB user limited to `find`/read operations on the CRM database.
-- Classification: secret. Required only on the migration workstation/job; do not add to the normal Vercel runtime.
-- Verify: run the dry-run and inspect the generated reconciliation report. It must not change MongoDB.
-
-### `LEGACY_MONGODB_DATABASE`
-
-- Purpose: selects the legacy database. Example placeholder: `crm`.
-- Classification: operational, not normally secret. Migration only.
-- Verify: the dry-run collection audit should recognize the expected collections.
-
-### `MIGRATION_BATCH_SIZE` and `MIGRATION_REPORT_DIR`
-
-- Purpose: migration tuning and local reconciliation output location.
-- Classification: non-secret and optional. Defaults are `250` and `./migration-reports`.
-- Vercel: not required; the live data migration should not run inside a Vercel function.
-
 ## Contact delivery and abuse protection
 
 ### `RESEND_API_KEY`

@@ -695,7 +695,7 @@ await check(["UI-192"], "Source select filters by source and 'Any imported'", as
   await page.goto(base + RBASE + RF);
   await applyReport(page, "source", "GIFTAGURU");
   eq(await kpi(page, "Total leads"), await rCount(`${fileF} and l.source='GIFTAGURU'`, [FILE]), "GiftaGuru total");
-  eq(await kpi(page, "GiftaGuru"), await rCount(`${fileF} and l.source='GIFTAGURU'`, [FILE]), "GiftaGuru KPI");
+  eq(await kpi(page, "Giftaguru"), await rCount(`${fileF} and l.source='GIFTAGURU'`, [FILE]), "GiftaGuru KPI");
   await applyReport(page, "source", "IMPORTED");
   eq(await kpi(page, "Total leads"), await rCount(`${fileF} and l.source<>'MANUAL'`, [FILE]), "imported total");
   eq(await kpi(page, "Manual"), 0, "manual under imported filter");

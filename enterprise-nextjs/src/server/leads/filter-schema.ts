@@ -1,5 +1,6 @@
 // Pure (client-safe) lead filter model shared by the list, the exports and the UI.
 import { isDateString } from "@/lib/time/ist";
+import { SOURCE_FILTER_VALUES } from "@/lib/crm/lead-source";
 export const PAGE_SIZES = [25, 50, 100, 200] as const;
 export const EXPORT_ROW_CAP = 50_000;
 
@@ -25,6 +26,8 @@ export type LeadFilter = {
   location?: string[];
   state?: string[];
   dataType?: string[];
+  /** Lead source: COACHINGPROMO | PRINTKEE | GIFTAGURU | OTHER (any other source). Absent = all sources. */
+  source?: string[];
   fileName?: string[];
   status?: string[];
   callStatus?: string[];
@@ -43,7 +46,7 @@ export type LeadFilter = {
   sort?: LeadSort[];
 };
 
-export const MULTI_FIELDS = ["category", "location", "state", "dataType", "fileName", "status", "callStatus", "priority", "tag", "assignedTo"] as const;
+export const MULTI_FIELDS = ["source", "category", "location", "state", "dataType", "fileName", "status", "callStatus", "priority", "tag", "assignedTo"] as const;
 
 type ParamSource = URLSearchParams | Record<string, string | string[] | undefined>;
 function getAll(src: ParamSource, key: string): string[] {
@@ -61,6 +64,8 @@ export function parseLeadFilter(src: ParamSource): LeadFilter {
     let vals = getAll(src, key).map((v) => v.trim()).slice(0, 200);
     // assignedTo hits a uuid column: a malformed id would make Postgres throw (500) instead of matching nothing.
     if (key === "assignedTo") vals = vals.filter((v) => UUID_RE.test(v));
+    // source hits an enum column: only the known filter values are accepted.
+    if (key === "source") vals = vals.map((v) => v.toUpperCase()).filter((v) => SOURCE_FILTER_VALUES.includes(v));
     if (vals.length) f[key] = [...new Set(vals)];
   }
   const assigned = getAll(src, "assigned")[0];

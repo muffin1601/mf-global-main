@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { CALL_STATUSES, LEAD_PRIORITIES, LEAD_STATUSES } from "@/lib/crm/constants";
+import { SOURCE_FILTER_OPTIONS } from "@/lib/crm/lead-source";
 import type { LeadDateType, LeadFilter } from "@/server/leads/filter-schema";
 import type { FilterMeta } from "@/server/leads/types";
 import styles from "./leads.module.css";
 import { Modal } from "./modal";
 import type { UserOption } from "./lead-form-modal";
 
-type ListField = "category" | "location" | "state" | "dataType" | "fileName" | "status" | "callStatus" | "priority" | "tag" | "assignedTo";
+type ListField = "source" | "category" | "location" | "state" | "dataType" | "fileName" | "status" | "callStatus" | "priority" | "tag" | "assignedTo";
 type Option = { value: string; label: string };
 
 function CheckGroup({ title, options, selected, onChange }: { title: string; options: Option[]; selected: string[]; onChange: (next: string[]) => void }) {
@@ -83,6 +84,7 @@ export function FilterModal({ filter, meta, users, isAdmin, showAssignment, onAp
       </fieldset>
 
       <div className={styles.filterGroups}>
+        <CheckGroup title="Source" options={SOURCE_FILTER_OPTIONS} selected={list("source")} onChange={setList("source")} />
         <CheckGroup title="Status" options={LEAD_STATUSES.map((s) => ({ value: s, label: s }))} selected={list("status")} onChange={setList("status")} />
         <CheckGroup title="Call status" options={CALL_STATUSES.map((s) => ({ value: s, label: s }))} selected={list("callStatus")} onChange={setList("callStatus")} />
         <CheckGroup title="Priority" options={[{ value: "", label: "(not set)" }, ...LEAD_PRIORITIES.map((p) => ({ value: p, label: p }))]} selected={list("priority")} onChange={setList("priority")} />

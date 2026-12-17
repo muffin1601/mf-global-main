@@ -29,7 +29,7 @@ const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: proc
 const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false, autoRefreshToken: false } });
 const supabaseHost = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!).host;
 const report = { mode: apply ? "apply" : "dry-run", blogMedia: { candidates: 0, copied: 0, failed: [] as string[] }, resumes: { candidates: 0, copied: 0, failed: [] as string[] }, pin: "not found" };
-
+ 
 const resumeTypes: Record<string, string> = { pdf: "application/pdf", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
 
 async function blogMedia() {

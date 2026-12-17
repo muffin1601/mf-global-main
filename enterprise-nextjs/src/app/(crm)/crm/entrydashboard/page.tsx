@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { Route } from "next";
 import {
-  AlarmClock, BriefcaseBusiness, CalendarCheck, CalendarClock, CircleX, Clock, FileText, Flame, IndianRupee, Inbox, ListChecks, Percent, Sparkles, Trophy, UserCheck,
+  AlarmClock, BriefcaseBusiness, Globe, CalendarCheck, CalendarClock, CircleX, Clock, FileText, Flame, IndianRupee, Inbox, ListChecks, Percent, Sparkles, Trophy, UserCheck,
 } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
 import { isAdmin, type Actor } from "@/server/actor";
-import { getKpis, getLeadsPerDay, getPerformance, getQuotationKpis, getRecentLeads, getStatusBreakdown } from "@/server/dashboard/metrics";
+import { getKpis, getLeadsPerDay, getPerformance, getQuotationKpis, getRecentLeads, getSourceCounts, getStatusBreakdown } from "@/server/dashboard/metrics";
+import { SOURCE_FILTER_OPTIONS, sourceLabel } from "@/lib/crm/lead-source";
 import { activityCounts } from "@/server/activities/service";
 import { parseRange, resolveRange, type PerformanceRange } from "@/server/dashboard/range";
 import { addDaysIst, isDateString, todayIst } from "@/lib/time/ist";
@@ -54,10 +55,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const customInvalid = range === "custom" && !!from && !!to && from > to;
   const window = customInvalid ? {} : resolveRange(range, from, to);
 
-  const [kpis, recent, performance, statusData, perDay, overall, quotes, myActivities] = await Promise.all([
+  const [kpis, recent, performance, statusData, perDay, overall, quotes, myActivities, sources] = await Promise.all([
     getKpis(actor), getRecentLeads(actor), getPerformance(actor, window), getStatusBreakdown(actor), getLeadsPerDay(actor, 30),
     admin ? getPerformance(actor, {}) : Promise.resolve([]),
-    getQuotationKpis(actor), activityCounts(actor, { assigneeId: actor.id }),
+    getQuotationKpis(actor), activityCounts(actor, { assigneeId: actor.id }), getSourceCounts(actor),
   ]);
   const inr = (v: number) => v.toLocaleString("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
   const leadsHref = admin ? "/crm/lead-management" : "/crm/my-leads";
@@ -99,6 +100,18 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             <MetricCard label="Won" value={n(kpis.converted)} icon={Trophy} tone="success" href="/crm/conversions" />
             <MetricCard label="Conversion rate" value={`${kpis.conversionRate.toFixed(2)}%`} icon={Percent} tone="success" href="/crm/conversions" hint="Won ÷ my leads" />
           </>)}
+        </div>
+      </section>
+
+      <section aria-labelledby="kpi-sources">
+        <div className="section-title-row"><h2 id="kpi-sources">Leads by source</h2></div>
+        <div className="kpis">
+          {SOURCE_FILTER_OPTIONS.map((o) => (
+            <MetricCard
+              key={o.value} label={o.label} value={n(sources[o.value]?.total ?? 0)} icon={Globe} tone={o.value === "OTHER" ? "neutral" : "primary"}
+              href={`${leadsHref}?source=${o.value}`} hint={`${n(sources[o.value]?.month ?? 0)} this month`}
+            />
+          ))}
         </div>
       </section>
 
@@ -187,7 +200,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </div>
           <div className="table-scroll">
             <table>
-              <thead><tr><th>Lead</th><th>Status</th><th>Call status</th><th className="num">Created</th></tr></thead>
+              <thead><tr><th>Lead</th><th>Source</th><th>Status</th><th>Call status</th><th className="num">Created</th></tr></thead>
               <tbody>
                 {recent.map((lead) => (
                   <tr key={lead.id}>
@@ -195,12 +208,13 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                       <Link className="cell-primary link" href={`/crm/lead-management/${lead.id}` as Route} style={{ color: "var(--text)" }}>{lead.name || "Unnamed lead"}</Link>
                       <span className="sub">{lead.company || "—"}</span>
                     </td>
+                    <td>{sourceLabel(lead.source)}</td>
                     <td><StatusBadge value={lead.status} kind="lead" /></td>
                     <td><StatusBadge value={lead.callStatus} kind="call" dot={false} /></td>
                     <td className="num muted">{lead.createdAt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", timeZone: "Asia/Kolkata" })}</td>
                   </tr>
                 ))}
-                {recent.length === 0 && <EmptyRow colSpan={4} title="No leads yet" description="Leads you create or import will appear here." />}
+                {recent.length === 0 && <EmptyRow colSpan={5} title="No leads yet" description="Leads you create or import will appear here." />}
               </tbody>
             </table>
           </div>

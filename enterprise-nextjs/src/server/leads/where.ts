@@ -3,6 +3,7 @@ import { escapeLike } from "@/lib/db/like";
 import { istRange } from "@/lib/time/ist";
 import { leadScope, type Actor } from "@/server/actor";
 import { badRequest } from "@/server/errors";
+import { OTHER_SOURCE, WEBSITE_SOURCES } from "@/lib/crm/lead-source";
 import type { LeadFilter, LeadPreset, LeadSort } from "./filter-schema";
 import { PRESET_META, presetWhere } from "./presets";
 
@@ -26,6 +27,13 @@ export function filterWhere(f: LeadFilter): Prisma.LeadWhereInput {
   for (const key of ["category", "location", "state", "dataType", "fileName", "status", "callStatus", "priority"] as const) {
     const vals = f[key];
     if (vals?.length) and.push(fieldClause(key, vals));
+  }
+  if (f.source?.length) {
+    const sites = f.source.filter((s): s is (typeof WEBSITE_SOURCES)[number] => (WEBSITE_SOURCES as readonly string[]).includes(s));
+    const ors: Prisma.LeadWhereInput[] = [];
+    if (sites.length) ors.push({ source: { in: sites } });
+    if (f.source.includes(OTHER_SOURCE)) ors.push({ source: { notIn: [...WEBSITE_SOURCES] } });
+    if (ors.length) and.push(ors.length === 1 ? ors[0]! : { OR: ors });
   }
   if (f.tag?.length) and.push({ tags: { hasSome: f.tag } });
   if (f.assigned === "assigned") and.push({ assignments: { some: {} } });

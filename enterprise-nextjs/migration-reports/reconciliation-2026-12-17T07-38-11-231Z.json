@@ -1,0 +1,369 @@
+{
+  "mode": "dry-run",
+  "generatedAt": "2026-12-17T07:38:11.229Z",
+  "databaseName": "my-crm",
+  "totalCollections": 25,
+  "totalSourceDocuments": 13916,
+  "totalAccountedDocuments": 13916,
+  "counts": {
+    "users": {
+      "source": 11,
+      "ready": 11,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "categories": {
+      "source": 12,
+      "ready": 12,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "clientdatas": {
+      "source": 77,
+      "ready": 77,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "clientpermissions": {
+      "source": 9006,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 9006,
+      "skipped": 0,
+      "errors": 0
+    },
+    "products": {
+      "source": 130,
+      "ready": 130,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "quotations": {
+      "source": 18,
+      "ready": 18,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendors": {
+      "source": 3,
+      "ready": 3,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "blogs": {
+      "source": 1,
+      "ready": 1,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "comments": {
+      "source": 1,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 1,
+      "skipped": 0,
+      "errors": 0
+    },
+    "careerjobs": {
+      "source": 3,
+      "ready": 3,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "careerapplications": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "companysettings": {
+      "source": 1,
+      "ready": 1,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "counters": {
+      "source": 12,
+      "ready": 12,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "activitylogs": {
+      "source": 4233,
+      "ready": 4233,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "visitors": {
+      "source": 408,
+      "ready": 408,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "careerloginattempts": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "careersessions": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "careersettings": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "importhistories": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendoractivities": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendorcategories": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendordocuments": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendorevaluations": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendorimportjobs": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendorproducts": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "findings": [
+    {
+      "collection": "products",
+      "legacyId": "693a93fecd2ebd2a840b13c4",
+      "level": "warning",
+      "code": "unresolved_category_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680b72e73201e3850269553c",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f2aee3201e38502695671",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f2ce195816b5ee4891b4f",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f2d3695816b5ee4891b59",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f2d3795816b5ee4891b5d",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f2e9395816b5ee4891b63",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f2f7d95816b5ee4891ba3",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f2ffe95816b5ee4891baf",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f2fff95816b5ee4891bb3",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f458f36d8e05f010b98a9",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f4c0e36d8e05f010b98ee",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f505788942ca819e83fe9",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f5ac12f7af15c1f6fb9db",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f5acb2f7af15c1f6fb9de",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f5c092f7af15c1f6fb9e1",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f5c142f7af15c1f6fb9e4",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "680f5cf355f3e986de068e45",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "681067629eb9396c490ec43b",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "68107ad49eb9396c490ec475",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "68107b8177946f9a5e7121b6",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "68107b9e77946f9a5e7121c6",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "68107c5177946f9a5e71227a",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "68107c9777946f9a5e712287",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "6810b0f29eb9396c490ec49c",
+      "level": "warning",
+      "code": "unknown_user_code"
+    },
+    {
+      "collection": "activitylogs",
+      "legacyId": "6825a07490132d6745a3cdbf",
+      "level": "warning",
+      "code": "unknown_user_code"
+    }
+  ],
+  "writeTargetHost": null
+}

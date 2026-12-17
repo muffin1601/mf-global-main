@@ -2,6 +2,7 @@ import { CalendarDays, ClipboardList, History, MapPin, Phone, UserCheck, Users }
 import type { LucideIcon } from "lucide-react";
 import type { Address, LeadDetail } from "@/server/leads/types";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { isWebsiteSource, sourceLabel } from "@/lib/crm/lead-source";
 import { dash, fmtDate, fmtDateTime } from "./format";
 import styles from "./leads.module.css";
 
@@ -28,8 +29,8 @@ export function LeadDetailBody({ lead }: { lead: LeadDetail }) {
       <div className={styles.detailHead}>
         <StatusBadge value={lead.status} kind="lead" />
         <StatusBadge value={lead.callStatus} kind="call" dot={false} />
-        <StatusBadge value={lead.source} tone="neutral" dot={false} />
-        {lead.dataType ? <StatusBadge value={lead.dataType} tone="primary" dot={false} /> : null}
+        <StatusBadge value={sourceLabel(lead.source)} tone={isWebsiteSource(lead.source) ? "primary" : "neutral"} dot={false}>Source: {sourceLabel(lead.source)}</StatusBadge>
+        {lead.dataType && lead.dataType !== sourceLabel(lead.source) ? <StatusBadge value={lead.dataType} tone="neutral" dot={false} /> : null}
       </div>
 
       <Section title="Contact" icon={Phone}>
@@ -47,7 +48,7 @@ export function LeadDetailBody({ lead }: { lead: LeadDetail }) {
         <dl className={styles.dl}>
           <Item label="Category">{dash(lead.category)}</Item>
           <Item label="Data type">{dash(lead.dataType)}</Item>
-          <Item label="Source">{lead.source}</Item>
+          <Item label="Source">{sourceLabel(lead.source)}</Item>
           <Item label="File name">{dash(lead.fileName)}</Item>
           <Item label="Quantity">{dash(lead.quantity)}</Item>
           <Item label="Location">{dash(lead.location)}</Item>

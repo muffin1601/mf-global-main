@@ -8,12 +8,12 @@ export const SOURCES = ["MANUAL", "IMPORT", "INDIAMART", "TRADEINDIA", "PRINTKEE
 export type SourceKey = (typeof SOURCES)[number];
 export const SOURCE_LABELS: Record<SourceKey, string> = {
   MANUAL: "Manual", IMPORT: "Import (file)", INDIAMART: "IndiaMART", TRADEINDIA: "TradeIndia",
-  PRINTKEE: "PrintKee", GIFTAGURU: "GiftaGuru", COACHINGPROMO: "CoachingPromo", WEBHOOK: "Web portals (old, site unknown)", LEGACY: "Legacy",
+  PRINTKEE: "Printkee", GIFTAGURU: "Giftaguru", COACHINGPROMO: "CoachingPromo", WEBHOOK: "Unknown website (migrated)", LEGACY: "Legacy",
 };
 /** Short labels for narrow PDF table headers (wrap on spaces, never mid-word). */
 export const SOURCE_SHORT_LABELS: Record<SourceKey, string> = {
   MANUAL: "Manual", IMPORT: "Import file", INDIAMART: "IndiaMART", TRADEINDIA: "TradeIndia",
-  PRINTKEE: "PrintKee", GIFTAGURU: "GiftaGuru", COACHINGPROMO: "Coaching Promo", WEBHOOK: "Old portals (unknown)", LEGACY: "Legacy",
+  PRINTKEE: "Printkee", GIFTAGURU: "Giftaguru", COACHINGPROMO: "CoachingPromo", WEBHOOK: "Unknown website", LEGACY: "Legacy",
 };
 /** Pseudo source filter: every lead that is not entered manually. */
 export const ANY_IMPORTED = "IMPORTED";

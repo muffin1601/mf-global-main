@@ -7,6 +7,7 @@ import { recordAudit } from "@/server/audit/log";
 import { EXPORT_ROW_CAP, type LeadFilter, type LeadPreset } from "./filter-schema";
 import { buildLeadWhere, leadOrderBy } from "./where";
 import type { Prisma } from "@/generated/prisma/client";
+import { sourceLabel } from "@/lib/crm/lead-source";
 
 const exportInclude = { assignments: { include: { user: { select: { name: true } } } } } satisfies Prisma.LeadInclude;
 type ExportLead = Prisma.LeadGetPayload<{ include: typeof exportInclude }>;
@@ -42,7 +43,8 @@ export const LEAD_EXPORT_COLUMNS: Column<ExportLead>[] = [
   { key: "callingdate", header: "callingdate", value: (l) => ist(l.callingDate) },
   { key: "billingAddress", header: "billingAddress", value: (l) => addressText(l.billingAddress) },
   { key: "assignedTo", header: "assignedTo", value: (l) => l.assignments.map((a) => a.user.name).join(", ") },
-  { key: "source", header: "source", value: (l) => l.source },
+  { key: "source", header: "source", value: (l) => sourceLabel(l.source) },
+  { key: "requirements", header: "requirements", value: (l) => l.requirements ?? "" },
 ];
 
 export type LeadExportInput = {

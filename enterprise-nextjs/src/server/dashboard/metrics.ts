@@ -3,6 +3,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { WON_STATUS, TRENDING_STATUS } from "@/lib/crm/constants";
 import { istToday, istDayStart, istDayEndExclusive, istDateString, istMonthStart } from "@/lib/time/ist";
 import { isAdmin, leadScope, type Actor } from "@/server/actor";
+import { WEBSITE_SOURCES, OTHER_SOURCE } from "@/lib/crm/lead-source";
 import { lastNDaysIst, type DateWindow } from "./range";
 
 const LOST_STATUS = "Lost Lead";
@@ -112,9 +113,23 @@ export async function getQuotationKpis(actor: Actor, now: Date = new Date()): Pr
   };
 }
 
+/** Leads per source bucket (the three websites + Other / Unknown): all time and this IST month. Same scope as the lists. */
+export async function getSourceCounts(actor: Actor, now: Date = new Date()) {
+  const monthStart = istDayStart(istMonthStart(istDateString(now)));
+  const [all, month] = await Promise.all([
+    prisma.lead.groupBy({ by: ["source"], where: scopeOf(actor), _count: { _all: true } }),
+    prisma.lead.groupBy({ by: ["source"], where: { AND: [scopeOf(actor), { createdAt: { gte: monthStart } }] }, _count: { _all: true } }),
+  ]);
+  const bucket = (s: string) => ((WEBSITE_SOURCES as readonly string[]).includes(s) ? s : OTHER_SOURCE);
+  const out = Object.fromEntries([...WEBSITE_SOURCES, OTHER_SOURCE].map((k) => [k, { total: 0, month: 0 }])) as Record<string, { total: number; month: number }>;
+  for (const r of all) out[bucket(r.source)]!.total += r._count._all;
+  for (const r of month) out[bucket(r.source)]!.month += r._count._all;
+  return out;
+}
+
 export async function getRecentLeads(actor: Actor, take = 8) {
   return prisma.lead.findMany({
     where: scopeOf(actor), orderBy: { createdAt: "desc" }, take,
-    select: { id: true, name: true, company: true, status: true, callStatus: true, createdAt: true },
+    select: { id: true, name: true, company: true, status: true, callStatus: true, createdAt: true, source: true },
   });
 }

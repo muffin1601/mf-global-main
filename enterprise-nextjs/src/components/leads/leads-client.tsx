@@ -14,6 +14,7 @@ import { activeFilterCount, filterToParams, PAGE_SIZES, type LeadFilter, type Le
 import type { SavedViewDto } from "@/server/views/service";
 import type { FilterMeta, LeadListResult, LeadRow } from "@/server/leads/types";
 import { WON_STATUS } from "@/lib/crm/constants";
+import { LEAD_SOURCE_LABELS, SOURCE_FILTER_OPTIONS, isWebsiteSource, sourceLabel } from "@/lib/crm/lead-source";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { EmptyRow } from "@/components/ui/empty-state";
@@ -63,7 +64,7 @@ const VIEW_SETS: { admin?: boolean; items: [LeadPreset, string][] }[] = [
   { items: [["today", "Due today"], ["upcoming", "Upcoming"]] },
 ];
 const FILTER_LABELS: Record<string, string> = {
-  category: "Category", location: "Location", state: "State", dataType: "Data type", fileName: "File", status: "Status", callStatus: "Call status",
+  source: "Source", category: "Category", location: "Location", state: "State", dataType: "Data type", fileName: "File", status: "Status", callStatus: "Call status",
   priority: "Priority", tag: "Tag", assignedTo: "Assigned to",
 };
 /** Sort choices offered in the toolbar ("" = the view's default order). Primary + optional tiebreak. */
@@ -122,14 +123,14 @@ export function LeadsClient({ preset, title, isAdmin, result, filter, meta, user
   const first = result.total === 0 ? 0 : (result.page - 1) * result.pageSize + 1;
   const last = Math.min(result.total, result.page * result.pageSize);
   const views = VIEW_SETS.find((v) => v.items.some(([p]) => p === preset) && (isAdmin || !v.admin));
-  const cols = isAdmin ? 9 : 8;
+  const cols = isAdmin ? 10 : 9;
 
   // Active filter chips: one per filtered dimension, each removable on its own.
   const chips: { key: string; label: string; clear: LeadFilter }[] = [];
   for (const [k, label] of Object.entries(FILTER_LABELS)) {
     const vals = filter[k as keyof LeadFilter] as string[] | undefined;
     if (!vals?.length) continue;
-    const shown = k === "assignedTo" ? vals.map((id) => users.find((u) => u.id === id)?.name ?? "user") : vals.map((v) => (v === "" ? "(blank)" : v));
+    const shown = k === "assignedTo" ? vals.map((id) => users.find((u) => u.id === id)?.name ?? "user") : k === "source" ? vals.map((v) => SOURCE_FILTER_OPTIONS.find((o) => o.value === v)?.label ?? v) : vals.map((v) => (v === "" ? "(blank)" : v));
     chips.push({ key: k, label: `${label}: ${shown.slice(0, 2).join(", ")}${shown.length > 2 ? ` +${shown.length - 2}` : ""}`, clear: { ...filter, [k]: undefined } });
   }
   if (filter.assigned) chips.push({ key: "assigned", label: filter.assigned === "assigned" ? "Assigned only" : "Unassigned only", clear: { ...filter, assigned: undefined } });
@@ -170,6 +171,13 @@ export function LeadsClient({ preset, title, isAdmin, result, filter, meta, user
           <button type="button" className={`button secondary${filterCount ? ` ${styles.filterOn}` : ""}`} onClick={() => setModal({ kind: "filter" })} aria-haspopup="dialog">
             <ListFilter size={15} aria-hidden="true" />Filters{filterCount ? <span className={styles.count}>{filterCount}</span> : null}
           </button>
+          <label className="sr-only" htmlFor="lead-source">Source</label>
+          <select id="lead-source" value={filter.source?.length === 1 ? filter.source[0] : filter.source?.length ? "__multi" : ""} style={{ width: "auto" }}
+            onChange={(e) => { const v = e.target.value; if (v !== "__multi") go({ filter: { ...filter, source: v ? [v] : undefined } }); }}>
+            <option value="">All sources</option>
+            {SOURCE_FILTER_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            {(filter.source?.length ?? 0) > 1 ? <option value="__multi" disabled>Several sources</option> : null}
+          </select>
           <label className="sr-only" htmlFor="lead-sort">Sort by</label>
           <select id="lead-sort" value={sortKey(filter.sort?.[0])} style={{ width: "auto" }}
             onChange={(e) => { const s = toSort(e.target.value); go({ filter: { ...filter, sort: s ? [s, ...(filter.sort?.slice(1).filter((x) => x.field !== s.field) ?? [])] : undefined } }); }}>
@@ -238,7 +246,7 @@ export function LeadsClient({ preset, title, isAdmin, result, filter, meta, user
                     />
                   </th>
                 ) : null}
-                <th>Lead</th><th>Contact</th><th>Status</th><th>Call status</th><th>Follow-up</th><th>Assigned to</th><th>Entry date</th>
+                <th>Lead</th><th>Contact</th><th>Source</th><th>Status</th><th>Call status</th><th>Follow-up</th><th>Assigned to</th><th>Entry date</th>
                 <th style={{ width: 1 }}><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
@@ -266,6 +274,7 @@ export function LeadsClient({ preset, title, isAdmin, result, filter, meta, user
                     <span style={{ fontVariantNumeric: "tabular-nums" }}>{row.phone || row.contact || "—"}</span>
                     {row.email ? <span className="sub" style={{ maxWidth: 200, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{row.email}</span> : null}
                   </td>
+                  <td><StatusBadge value={LEAD_SOURCE_LABELS[row.source] ?? row.source} tone={isWebsiteSource(row.source) ? "primary" : "neutral"} dot={false}>{sourceLabel(row.source)}</StatusBadge></td>
                   <td><StatusBadge value={row.status} kind="lead" /></td>
                   <td><StatusBadge value={row.callStatus} kind="call" dot={false} /></td>
                   <td><FollowUp row={row} today={today} /></td>

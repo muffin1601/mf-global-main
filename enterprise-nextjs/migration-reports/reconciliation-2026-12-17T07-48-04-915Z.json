@@ -1,0 +1,213 @@
+{
+  "mode": "apply-only-new",
+  "planned": {},
+  "generatedAt": "2026-12-17T07:48:04.915Z",
+  "databaseName": "my-crm",
+  "totalCollections": 25,
+  "totalSourceDocuments": 13916,
+  "totalAccountedDocuments": 13916,
+  "counts": {
+    "users": {
+      "source": 11,
+      "ready": 0,
+      "written": 9,
+      "exceptions": 0,
+      "skipped": 2,
+      "errors": 0
+    },
+    "categories": {
+      "source": 12,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 12,
+      "errors": 0
+    },
+    "clientdatas": {
+      "source": 77,
+      "ready": 0,
+      "written": 15,
+      "exceptions": 0,
+      "skipped": 62,
+      "errors": 0
+    },
+    "clientpermissions": {
+      "source": 9006,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 9006,
+      "errors": 0
+    },
+    "products": {
+      "source": 130,
+      "ready": 0,
+      "written": 5,
+      "exceptions": 0,
+      "skipped": 125,
+      "errors": 0
+    },
+    "quotations": {
+      "source": 18,
+      "ready": 0,
+      "written": 4,
+      "exceptions": 0,
+      "skipped": 14,
+      "errors": 0
+    },
+    "vendors": {
+      "source": 3,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 3,
+      "errors": 0
+    },
+    "blogs": {
+      "source": 1,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 1,
+      "errors": 0
+    },
+    "comments": {
+      "source": 1,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 1,
+      "errors": 0
+    },
+    "careerjobs": {
+      "source": 3,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 3,
+      "errors": 0
+    },
+    "careerapplications": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "companysettings": {
+      "source": 1,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 1,
+      "errors": 0
+    },
+    "counters": {
+      "source": 12,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 12,
+      "errors": 0
+    },
+    "activitylogs": {
+      "source": 4233,
+      "ready": 0,
+      "written": 143,
+      "exceptions": 0,
+      "skipped": 4090,
+      "errors": 0
+    },
+    "visitors": {
+      "source": 408,
+      "ready": 0,
+      "written": 408,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "careerloginattempts": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "careersessions": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "careersettings": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "importhistories": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendoractivities": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendorcategories": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendordocuments": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendorevaluations": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendorimportjobs": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "vendorproducts": {
+      "source": 0,
+      "ready": 0,
+      "written": 0,
+      "exceptions": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "findings": [],
+  "writeTargetHost": "aws-1-ap-northeast-1.pooler.supabase.com"
+}

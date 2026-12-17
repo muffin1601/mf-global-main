@@ -279,7 +279,7 @@ describe("exports", () => {
     expect(text.split("\r\n")[0]).toContain('"name","company","phone","contact","email","category","datatype"');
     expect(text.split("\r\n")[0]).toContain('"source"');
     expect(text).toContain("\"'=HYPERLINK(");
-    expect(text).toContain('"IMPORT"');
+    expect(text).toContain('"File import"');
     expect(text).toContain(u.name);
     expect(text).toContain("2026-03-10 00:00");
     expect(inRange.id).toBeTruthy();

@@ -31,6 +31,11 @@ export type IngestContext = {
   assignedBy?: string | null;
   /** Fields that count as a duplicate. MERN manual entry: phone OR contact. */
   dedupe?: { phone?: boolean; contact?: boolean; email?: boolean };
+  /**
+   * Match phone/contact duplicates only among leads of `source`. The three websites are separate
+   * businesses: a GiftaGuru customer enquiring on CoachingPromo must appear as a CoachingPromo lead.
+   */
+  dedupeWithinSource?: boolean;
 };
 
 export type CreateLeadResult =
@@ -43,6 +48,7 @@ const clean = (v: string | null | undefined) => { const t = v?.trim(); return t 
 export async function createLeadTx(tx: Tx, input: NewLeadInput, ctx: IngestContext): Promise<CreateLeadResult> {
   const phone = clean(input.phone), contact = clean(input.contact), email = clean(input.email)?.toLowerCase() ?? null;
   const dedupe = ctx.dedupe ?? { phone: true, contact: true };
+  const scope = ctx.dedupeWithinSource ? ctx.source : undefined;
 
   // Serialise concurrent inserts of the same identity. Locks are taken in a
   // stable order so two transactions can never deadlock.
@@ -59,11 +65,11 @@ export async function createLeadTx(tx: Tx, input: NewLeadInput, ctx: IngestConte
     if (hit) return { status: "duplicate", existingId: hit.id, field: "externalKey" };
   }
   if (dedupe.phone && phone) {
-    const hit = await findPhoneMatch(tx, phone);
+    const hit = await findPhoneMatch(tx, phone, undefined, scope);
     if (hit) return { status: "duplicate", existingId: hit.id, field: "phone" };
   }
   if (dedupe.contact && contact) {
-    const hit = await findPhoneMatch(tx, contact);
+    const hit = await findPhoneMatch(tx, contact, undefined, scope);
     if (hit) return { status: "duplicate", existingId: hit.id, field: "contact" };
   }
   if (dedupe.email && email) {

@@ -79,8 +79,8 @@ describe("webhooks: coachinpromo / printkee", () => {
     expect(await prisma.lead.count()).toBe(0);
   });
 
-  it("does not create a second lead for the same phone, but keeps the new enquiry on the existing lead", async () => {
-    const first = await call(coachinpromo, { phone: "9876543210", name: "A" });
+  it("does not create a second lead for the same phone on the same website, but keeps the new enquiry on the existing lead", async () => {
+    const first = await call(printkee, { phone: "9876543210", name: "A" });
     expect(first.status).toBe(201);
     const { data } = await first.json();
     const again = await call(printkee, { phone: "+91 98765 43210", name: "A", productName: "Steel bottle", requirements: "200 pcs" });
@@ -92,6 +92,18 @@ describe("webhooks: coachinpromo / printkee", () => {
     expect(acts[0]).toMatchObject({ type: "NOTE", subject: "Repeat enquiry from Printkee", status: "OPEN" });
     expect(acts[0]!.body).toContain("Product: Steel bottle");
     expect(acts[0]!.body).toContain("200 pcs");
+  });
+
+  it("an enquiry on another website creates that website's own lead, even for a known phone", async () => {
+    const gg = await call(giftaguru, { phone: "9876543210", name: "A" });
+    expect(gg.status).toBe(201);
+    const cp = await call(coachinpromo, { phone: "+91 98765 43210", name: "A", message: "Quote" });
+    expect(cp.status).toBe(201);
+    const pk = await call(printkee, { phone: "9876543210", name: "A" });
+    expect(pk.status).toBe(201);
+    const leads = await prisma.lead.findMany({ select: { source: true }, orderBy: { source: "asc" } });
+    expect(leads.map((l) => l.source).sort()).toEqual(["COACHINGPROMO", "GIFTAGURU", "PRINTKEE"]);
+    expect(await prisma.activity.count()).toBe(0);
   });
 
   it("maps the optional enquiry context and never drops it", async () => {

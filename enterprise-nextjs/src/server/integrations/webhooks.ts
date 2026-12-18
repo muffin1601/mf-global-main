@@ -105,7 +105,7 @@ export async function handleWebhook(kind: WebhookKind, request: Request): Promis
       name: d.name, company: d.company || d.companyname, email: emailValue, phone: phoneValue, location: d.location,
       category: d.category, quantity: toQuantity(d.quantity), requirements,
       inquiryDate: isoOrNow(d.submittedAt), callStatus: "Not Called", status: "New Lead", dataType: label,
-    }, { source, externalKey: d.externalId ? `${kind}:${d.externalId}` : null, dedupe: { phone: true } });
+    }, { source, externalKey: d.externalId ? `${kind}:${d.externalId}` : null, dedupe: { phone: true }, dedupeWithinSource: true });
 
     if (result.status === "duplicate") {
       // A retry of the same submission: nothing new to record.

@@ -22,3 +22,24 @@ export function safeNextPath(next: string | null | undefined, fallback: string):
 }
 
 export const RECOVERY_COOKIE = "pw_recovery";
+
+/**
+ * The origin users actually reach the app on. Behind a reverse proxy (Hostinger/nginx -> next start on
+ * :3200) `request.url` is the internal address, so redirects built from it send browsers to localhost.
+ * Prefers NEXT_PUBLIC_APP_URL, then the proxy's forwarded host, then the request itself.
+ */
+export function publicOrigin(request: Request): string {
+  const configured = process.env.NEXT_PUBLIC_APP_URL;
+  if (configured) {
+    try {
+      const origin = new URL(configured).origin;
+      if (process.env.NODE_ENV !== "production" || !/\/\/(localhost|127\.0\.0\.1)(:|$)/.test(origin)) return origin;
+    } catch { /* fall through */ }
+  }
+  const host = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  if (host && !/^(localhost|127\.0\.0\.1)(:|$)/.test(host)) {
+    const proto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ?? "https";
+    return `${proto}://${host}`;
+  }
+  return new URL(request.url).origin;
+}

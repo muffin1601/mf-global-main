@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
-import { publicEnv } from "@/lib/env.public";
+import { publicSupabaseConfig } from "@/lib/supabase/project";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { PasswordSetter, PasswordVerifier } from "@/server/profile/service";
 
@@ -9,8 +9,8 @@ import type { PasswordSetter, PasswordVerifier } from "@/server/profile/service"
  * user's session cookies. The temporary session is signed out immediately.
  */
 export const verifyPassword: PasswordVerifier = async (email, password, expectedUserId) => {
-  const env = publicEnv();
-  const client = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
+  const config = publicSupabaseConfig();
+  const client = createClient(config.url, config.publishableKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
   const { data, error } = await client.auth.signInWithPassword({ email, password });

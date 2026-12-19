@@ -3,10 +3,10 @@ import { PasswordInput } from "@/legacy-marketing/components/PasswordInput";
 
 import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
-import { KeyRound, Power, UserPlus, Pencil } from "lucide-react";
+import { KeyRound, Power, UserPlus, Pencil, Trash2 } from "lucide-react";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Modal } from "@/components/ui/modal";
-import { changePasswordAction, createUserAction, toggleUserAction, updateUserAction } from "./actions";
+import { changePasswordAction, createUserAction, deleteUserAction, toggleUserAction, updateUserAction } from "./actions";
 
 /*
  * Client wrappers around the user-management Server Actions. The actions return { error } with a readable
@@ -64,7 +64,8 @@ export function AddUserButton() {
 }
 
 export function UserRowActions({ id, name, email, location, enabled, isSelf, hasAuth }: { id: string; name: string; email?: string | null; location?: string | null; enabled: boolean; isSelf: boolean; hasAuth: boolean }) {
-  const [dialog, setDialog] = useState<null | "toggle" | "password" | "edit">(null);
+  const [dialog, setDialog] = useState<null | "toggle" | "password" | "edit" | "delete">(null);
+  const [confirmText, setConfirmText] = useState("");
   const [pending, start] = useTransition();
   const [mismatch, setMismatch] = useState(false);
   const fd = (extra: Record<string, string>) => { const f = new FormData(); f.set("id", id); for (const [k, v] of Object.entries(extra)) f.set(k, v); return f; };
@@ -82,6 +83,10 @@ export function UserRowActions({ id, name, email, location, enabled, isSelf, has
         onClick={() => setDialog("toggle")} title={isSelf && enabled ? "You cannot disable your own account" : undefined}
       >
         <Power size={14} aria-hidden="true" />{enabled ? "Disable" : "Enable"}
+      </button>
+
+      <button type="button" className="button ghost small danger-text" disabled={pending || isSelf} onClick={() => { setConfirmText(""); setDialog("delete"); }} title={isSelf ? "You cannot delete your own account" : "Permanently delete this user and their data"}>
+        <Trash2 size={14} aria-hidden="true" />Delete
       </button>
 
       {dialog === "edit" ? (
@@ -130,6 +135,27 @@ export function UserRowActions({ id, name, email, location, enabled, isSelf, has
             } catch { toast.error(FAILED); return false; }
           }}
         />
+      ) : null}
+
+      {dialog === "delete" ? (
+        <Modal
+          title="Permanently delete user" description={`This cannot be undone.`}
+          onClose={() => setDialog(null)} busy={pending}
+          footer={<>
+            <button type="button" className="button secondary" onClick={() => setDialog(null)} disabled={pending}>Cancel</button>
+            <button type="button" className="button danger" disabled={pending || confirmText.trim() !== name}
+              onClick={() => start(async () => {
+                try {
+                  const res = await deleteUserAction(fd({}));
+                  if (res.error) { toast.error(res.error); return; }
+                  toast.success(`${name} permanently deleted.`); setDialog(null);
+                } catch { toast.error(FAILED); }
+              })}>{pending ? "Deleting…" : "Delete permanently"}</button>
+          </>}
+        >
+          <p><strong>{name}</strong> will be removed from the database together with their sign-in account, quotations, activity history, saved views, lead assignments and profile photo. Leads and vendors they created stay, without an author. To keep the record and only block access, use Disable instead.</p>
+          <div className="field"><label htmlFor={`del-${id}`}>Type <strong>{name}</strong> to confirm</label><input id={`del-${id}`} value={confirmText} onChange={(e) => setConfirmText(e.target.value)} autoComplete="off" /></div>
+        </Modal>
       ) : null}
 
       {dialog === "password" ? (

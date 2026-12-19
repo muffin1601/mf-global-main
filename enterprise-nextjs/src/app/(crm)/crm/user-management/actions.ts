@@ -5,6 +5,7 @@ import { z } from "zod";
 import { requireAdmin } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma/client";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { BUCKETS, storage } from "@/lib/storage";
 import type { Prisma } from "@/generated/prisma/client";
 
 /*
@@ -146,6 +147,47 @@ export async function updateUserAction(formData: FormData): Promise<UserActionRe
     console.error("updateUserAction failed", err);
     return { error: "The change was not saved. Please try again." };
   }
+  revalidatePath("/crm/user-management");
+  return {};
+}
+
+/**
+ * Permanently removes a user and the data that belongs to them: quotations (the FK is RESTRICT), their activity
+ * log, saved views / lead assignments / permissions (cascade), avatar file and the Supabase sign-in. Shared
+ * business records they merely created (leads, vendors, activities) stay and lose the author link (SET NULL).
+ */
+export async function deleteUserAction(formData: FormData): Promise<UserActionResult> {
+  const admin = await requireAdmin();
+  const targetId = z.uuid().safeParse(formData.get("id"));
+  if (!targetId.success) return { error: "Unknown user." };
+  if (targetId.data === admin.id) return { error: "You cannot delete your own account." };
+
+  let authUserId: string | null = null;
+  let avatarPath: string | null = null;
+  const result = await prisma.$transaction(async (tx): Promise<UserActionResult> => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('user-enabled-toggle'))`;
+    const target = await tx.user.findUnique({ where: { id: targetId.data }, select: { userId: true, name: true, email: true, role: true, enabled: true, authUserId: true, avatarPath: true } });
+    if (!target) return { error: "Unknown user." };
+    if (target.role === "ADMIN" && target.enabled) {
+      const otherAdmins = await tx.user.count({ where: { role: "ADMIN", enabled: true, id: { not: targetId.data } } });
+      if (otherAdmins < 1) return { error: "At least one administrator must stay enabled." };
+    }
+    authUserId = target.authUserId;
+    avatarPath = target.avatarPath;
+    await tx.quotation.deleteMany({ where: { userId: targetId.data } });
+    await tx.activityLog.deleteMany({ where: { userId: targetId.data } });
+    await tx.user.delete({ where: { id: targetId.data } });
+    await tx.activityLog.create({ data: { userId: admin.id, action: "user.deleted", details: { targetUserCode: target.userId, name: target.name, email: target.email, role: target.role } } });
+    return {};
+  });
+  if (result.error) return result;
+
+  // Best effort after the DB commit: the CRM data is already gone, so a failure here only leaves an orphan to clean up.
+  if (authUserId) {
+    const { error } = await createSupabaseAdminClient().auth.admin.deleteUser(authUserId);
+    if (error) console.error("deleteUserAction: Supabase account not removed", authUserId, error.message);
+  }
+  if (avatarPath) await storage.remove(BUCKETS.avatars, [avatarPath]).catch(() => undefined);
   revalidatePath("/crm/user-management");
   return {};
 }

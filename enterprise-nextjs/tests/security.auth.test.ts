@@ -111,7 +111,9 @@ describe("SEC-12 / SEC-07 / PERF-01 static and structural guarantees", () => {
   it("keeps server-only variable names out of the browser-safe env module", () => {
     const pub = readFileSync("src/lib/env.public.ts", "utf8");
     for (const name of ["DATABASE_URL", "SUPABASE_SECRET_KEY", "RESEND_API_KEY", "IP_HASH_SALT", "DIRECT_URL"]) expect(pub).not.toContain(name);
-    expect(readFileSync("src/lib/supabase/browser.ts", "utf8")).toContain("@/lib/env.public");
+    const browserClient = readFileSync("src/lib/supabase/browser.ts", "utf8");
+    for (const name of ["DATABASE_URL", "SUPABASE_SECRET_KEY", "MUMBAI", "process.env"]) expect(browserClient).not.toContain(name);
+    expect(readFileSync("src/lib/supabase/project.ts", "utf8")).toContain('import "server-only"');
     expect(readFileSync("src/lib/env.ts", "utf8")).toContain('import "server-only"');
   });
   it("sends HSTS and a report-only CSP", () => {

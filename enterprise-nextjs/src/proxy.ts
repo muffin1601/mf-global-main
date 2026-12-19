@@ -1,10 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { resolveSupabaseProject } from "@/lib/supabase/project";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  // Same project selection as every other server path. A misconfigured Mumbai selection throws (fail loudly)
+  // instead of quietly serving sessions from the wrong project.
+  const { url, publishableKey: key } = resolveSupabaseProject();
   if (!url || !key) return response;
   // Anonymous traffic (public site APIs: careers, blogs, contact) carries no Supabase session cookie, so there
   // is nothing to refresh. Skipping avoids a network round trip to Supabase on every public request.

@@ -1,11 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { publicEnv } from "@/lib/env.public";
+import { publicSupabaseConfig } from "@/lib/supabase/project";
 
 export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
-  const env = publicEnv();
-  return createServerClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
+  const config = publicSupabaseConfig();
+  return createServerClient(config.url, config.publishableKey, {
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (values) => {

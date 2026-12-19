@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { publicEnv, publicSchema } from "@/lib/env.public";
+import { resolveSupabaseProject } from "@/lib/supabase/project";
 
 export { publicEnv };
 
@@ -14,10 +15,15 @@ const serverSchema = publicSchema.extend({
 });
 
 export function serverEnv() {
+  // The Supabase project (Tokyo by default, Mumbai only when explicitly approved) decides the Auth URL/keys and the
+  // database together; see src/lib/supabase/project.ts.
+  const project = resolveSupabaseProject();
   const parsed = serverSchema.safeParse({
     ...publicEnv(),
-    DATABASE_URL: process.env.DATABASE_URL,
-    SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY,
+    NEXT_PUBLIC_SUPABASE_URL: project.url,
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: project.publishableKey,
+    DATABASE_URL: project.databaseUrl,
+    SUPABASE_SECRET_KEY: project.secretKey,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     CONTACT_EMAIL_FROM: process.env.CONTACT_EMAIL_FROM,
     CONTACT_EMAIL_TO: process.env.CONTACT_EMAIL_TO,

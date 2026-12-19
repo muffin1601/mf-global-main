@@ -13,3 +13,11 @@ migration-data/
 # E2E / QA run outputs (screenshots, traces, synthetic ids)
 test-artifacts/
 .next-e2e/
+
+# Supabase migration tooling: dumps hold personal data and password hashes; reports are local evidence only.
+scripts/supabase-migration/backups/
+scripts/supabase-migration/reports/
+scripts/supabase-migration/reports-selftest/
+.env.staging
+.env.mumbai
+.env.production
